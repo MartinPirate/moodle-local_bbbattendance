@@ -21,6 +21,12 @@ use local_bbbattendance\local\course_config;
 use local_bbbattendance\local\grade_pusher;
 use local_bbbattendance\local\recompute_service;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\recompute_service::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\attendance_store::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\attendance_summary::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\grade_pusher::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\completion_signal::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\log_reader::class)]
 /**
  * End-to-end recompute: logs -> stored attendance -> gradebook -> completion signal.
  *
@@ -28,13 +34,13 @@ use local_bbbattendance\local\recompute_service;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \local_bbbattendance\local\recompute_service
+ * @covers \local_bbbattendance\local\attendance_store
+ * @covers \local_bbbattendance\local\attendance_summary
+ * @covers \local_bbbattendance\local\grade_pusher
+ * @covers \local_bbbattendance\local\completion_signal
+ * @covers \local_bbbattendance\local\log_reader
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\recompute_service::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\attendance_store::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\attendance_summary::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\grade_pusher::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\completion_signal::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\log_reader::class)]
 final class recompute_service_test extends \advanced_testcase {
     /** @var int Session start used by the fixtures. */
     private const T = 1767258000;
@@ -80,10 +86,10 @@ final class recompute_service_test extends \advanced_testcase {
 
         $this->assertSame(2, $stats['sessions']);
         $this->assertSame(3, $stats['students']);
-        $this->assertSame(2, $DB->count_records('local_bbbatt_session', ['bbbid' => $this->bbb->id]));
+        $this->assertSame(2, $DB->count_records('local_bbbattendance_session', ['bbbid' => $this->bbb->id]));
 
-        $a = $DB->get_records('local_bbbatt_att', ['userid' => $this->s['a']->id]);
-        $b = $DB->get_records('local_bbbatt_att', ['userid' => $this->s['b']->id]);
+        $a = $DB->get_records('local_bbbattendance_att', ['userid' => $this->s['a']->id]);
+        $b = $DB->get_records('local_bbbattendance_att', ['userid' => $this->s['b']->id]);
         $this->assertCount(2, $a);
         foreach ($a as $row) {
             $this->assertEquals(100, $row->percent);
@@ -94,7 +100,7 @@ final class recompute_service_test extends \advanced_testcase {
             $this->assertEquals(50, $row->percent);
             $this->assertEquals(0, $row->present, '50 % is below the default 70 % threshold');
         }
-        $this->assertSame(0, $DB->count_records('local_bbbatt_att', ['userid' => $this->s['c']->id]));
+        $this->assertSame(0, $DB->count_records('local_bbbattendance_att', ['userid' => $this->s['c']->id]));
     }
 
     public function test_lower_threshold_marks_partial_attendance_present(): void {
@@ -104,7 +110,7 @@ final class recompute_service_test extends \advanced_testcase {
             'grademethod' => 'sessions', 'pushgrades' => 1, 'linkedcmid' => 0]);
         (new recompute_service())->recompute_course($this->course->id);
         $this->assertSame(2, (int) $DB->get_field_sql(
-            'SELECT SUM(present) FROM {local_bbbatt_att} WHERE userid = ?',
+            'SELECT SUM(present) FROM {local_bbbattendance_att} WHERE userid = ?',
             [$this->s['b']->id]
         ));
     }
@@ -166,7 +172,7 @@ final class recompute_service_test extends \advanced_testcase {
         $this->assertEquals(COMPLETION_COMPLETE, $completion->get_data($cm, false, $this->s['a']->id)->completionstate);
         $this->assertEquals(COMPLETION_INCOMPLETE, $completion->get_data($cm, false, $this->s['b']->id)->completionstate);
         $this->assertEquals(1, $DB->get_field(
-            'local_bbbatt_result',
+            'local_bbbattendance_result',
             'completed',
             ['courseid' => $this->course->id, 'userid' => $this->s['a']->id]
         ));
@@ -185,7 +191,7 @@ final class recompute_service_test extends \advanced_testcase {
         $service = new recompute_service();
         $service->recompute_course($this->course->id);
         $before = $DB->get_fieldset_select(
-            'local_bbbatt_session',
+            'local_bbbattendance_session',
             'id',
             'bbbid = ? ORDER BY sessionstart',
             [$this->bbb->id]
@@ -193,7 +199,7 @@ final class recompute_service_test extends \advanced_testcase {
 
         $service->recompute_course($this->course->id);
         $after = $DB->get_fieldset_select(
-            'local_bbbatt_session',
+            'local_bbbattendance_session',
             'id',
             'bbbid = ? ORDER BY sessionstart',
             [$this->bbb->id]
@@ -202,10 +208,10 @@ final class recompute_service_test extends \advanced_testcase {
 
         // Remove the second week's evidence: its session disappears with its rows.
         $DB->delete_records_select('bigbluebuttonbn_logs', 'timecreated >= ?', [self::T + WEEKSECS]);
-        $DB->delete_records_select('local_bbbatt_mark', 'timecreated >= ?', [self::T + WEEKSECS]);
+        $DB->delete_records_select('local_bbbattendance_mark', 'timecreated >= ?', [self::T + WEEKSECS]);
         $service->recompute_course($this->course->id);
-        $this->assertSame(1, $DB->count_records('local_bbbatt_session', ['bbbid' => $this->bbb->id]));
-        $this->assertSame(0, $DB->count_records('local_bbbatt_att', ['sessionid' => $before[1]]));
+        $this->assertSame(1, $DB->count_records('local_bbbattendance_session', ['bbbid' => $this->bbb->id]));
+        $this->assertSame(0, $DB->count_records('local_bbbattendance_att', ['sessionid' => $before[1]]));
     }
 
     public function test_summary_rows_with_analytics_timing_are_used(): void {
@@ -219,7 +225,7 @@ final class recompute_service_test extends \advanced_testcase {
         $this->gen->create_log($this->bbb, $this->s['c']->id, 'Summary', self::T + 3700, $meta);
         $this->gen->create_end($this->bbb, self::T + 3600);
         (new recompute_service())->recompute_course($this->course->id);
-        $this->assertEquals(75, $DB->get_field('local_bbbatt_att', 'percent', ['userid' => $this->s['c']->id]));
+        $this->assertEquals(75, $DB->get_field('local_bbbattendance_att', 'percent', ['userid' => $this->s['c']->id]));
     }
 
     public function test_other_course_data_is_not_mixed_in(): void {
@@ -235,7 +241,7 @@ final class recompute_service_test extends \advanced_testcase {
         (new recompute_service())->recompute_course($this->course->id);
         $this->assertSame(
             0,
-            $DB->count_records('local_bbbatt_session', ['courseid' => $other->id]),
+            $DB->count_records('local_bbbattendance_session', ['courseid' => $other->id]),
             'Recomputing one course must not touch another'
         );
         $peruser = (new local\attendance_summary())->per_user(course_config::for_course($this->course->id));

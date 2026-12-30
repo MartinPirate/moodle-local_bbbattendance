@@ -18,6 +18,7 @@ namespace local_bbbattendance;
 
 use local_bbbattendance\local\session_detector;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\session_detector::class)]
 /**
  * Session detection: join/leave pairing, missing leaves, gaps and end markers.
  *
@@ -25,8 +26,8 @@ use local_bbbattendance\local\session_detector;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \local_bbbattendance\local\session_detector
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\session_detector::class)]
 final class session_detector_test extends \basic_testcase {
     /** @var int A fixed session start. */
     private const T = 1767258000;

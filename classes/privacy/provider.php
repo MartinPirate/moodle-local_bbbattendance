@@ -37,7 +37,7 @@ class provider implements
     \core_privacy\local\request\core_userlist_provider,
     \core_privacy\local\request\plugin\provider {
     /** @var string[] Tables with a userid column, all scoped by courseid. */
-    private const USER_TABLES = ['local_bbbatt_att', 'local_bbbatt_result', 'local_bbbatt_mark'];
+    private const USER_TABLES = ['local_bbbattendance_att', 'local_bbbattendance_result', 'local_bbbattendance_mark'];
 
     /**
      * Describe stored data.
@@ -46,7 +46,7 @@ class provider implements
      * @return collection
      */
     public static function get_metadata(collection $collection): collection {
-        $collection->add_database_table('local_bbbatt_att', [
+        $collection->add_database_table('local_bbbattendance_att', [
             'userid' => 'privacy:metadata:att:userid',
             'seconds' => 'privacy:metadata:att:seconds',
             'percent' => 'privacy:metadata:att:percent',
@@ -55,13 +55,13 @@ class provider implements
             'firstjoin' => 'privacy:metadata:att:firstjoin',
             'lastleave' => 'privacy:metadata:att:lastleave',
         ], 'privacy:metadata:att');
-        $collection->add_database_table('local_bbbatt_result', [
+        $collection->add_database_table('local_bbbattendance_result', [
             'userid' => 'privacy:metadata:result:userid',
             'overall' => 'privacy:metadata:result:overall',
             'completed' => 'privacy:metadata:result:completed',
             'timecompleted' => 'privacy:metadata:result:timecompleted',
         ], 'privacy:metadata:result');
-        $collection->add_database_table('local_bbbatt_mark', [
+        $collection->add_database_table('local_bbbattendance_mark', [
             'userid' => 'privacy:metadata:mark:userid',
             'marktype' => 'privacy:metadata:mark:marktype',
             'timecreated' => 'privacy:metadata:mark:timecreated',
@@ -122,14 +122,14 @@ class provider implements
             $courseid = (int) $context->instanceid;
             $sessions = $DB->get_records_sql("SELECT a.id, b.name, s.sessionstart, s.sessionend, a.seconds, a.percent,
                                                      a.present, a.joincount, a.firstjoin, a.lastleave
-                                                FROM {local_bbbatt_att} a
-                                                JOIN {local_bbbatt_session} s ON s.id = a.sessionid
+                                                FROM {local_bbbattendance_att} a
+                                                JOIN {local_bbbattendance_session} s ON s.id = a.sessionid
                                            LEFT JOIN {bigbluebuttonbn} b ON b.id = a.bbbid
                                                WHERE a.courseid = :courseid AND a.userid = :userid
                                             ORDER BY s.sessionstart", ['courseid' => $courseid, 'userid' => $userid]);
-            $result = $DB->get_record('local_bbbatt_result', ['courseid' => $courseid, 'userid' => $userid]);
+            $result = $DB->get_record('local_bbbattendance_result', ['courseid' => $courseid, 'userid' => $userid]);
             $marks = $DB->get_records(
-                'local_bbbatt_mark',
+                'local_bbbattendance_mark',
                 ['courseid' => $courseid, 'userid' => $userid],
                 'timecreated',
                 'id, marktype, timecreated'

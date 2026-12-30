@@ -4,7 +4,7 @@
     xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
 >
   <TABLES>
-    <TABLE NAME="local_bbbatt_session" COMMENT="Live sessions detected for each BigBlueButton activity">
+    <TABLE NAME="local_bbbattendance_session" COMMENT="Live sessions detected for each BigBlueButton activity">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
@@ -26,7 +26,7 @@
         <INDEX NAME="coursestart" UNIQUE="false" FIELDS="courseid, sessionstart"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_bbbatt_att" COMMENT="Time each user was present in each session">
+    <TABLE NAME="local_bbbattendance_att" COMMENT="Time each user was present in each session">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="sessionid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
@@ -43,7 +43,7 @@
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
-        <KEY NAME="sessionid" TYPE="foreign" FIELDS="sessionid" REFTABLE="local_bbbatt_session" REFFIELDS="id"/>
+        <KEY NAME="sessionid" TYPE="foreign" FIELDS="sessionid" REFTABLE="local_bbbattendance_session" REFFIELDS="id"/>
         <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
       </KEYS>
       <INDEXES>
@@ -52,7 +52,7 @@
         <INDEX NAME="bbbid" UNIQUE="false" FIELDS="bbbid"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_bbbatt_result" COMMENT="Overall attendance and completion signal per user per course">
+    <TABLE NAME="local_bbbattendance_result" COMMENT="Overall attendance and completion signal per user per course">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
@@ -74,7 +74,7 @@
         <INDEX NAME="courseuser" UNIQUE="true" FIELDS="courseid, userid"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_bbbatt_mark" COMMENT="Leave and meeting-end moments captured from core events">
+    <TABLE NAME="local_bbbattendance_mark" COMMENT="Leave and meeting-end moments captured from core events">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
@@ -92,7 +92,7 @@
         <INDEX NAME="coursetime" UNIQUE="false" FIELDS="courseid, timecreated"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_bbbatt_course" COMMENT="Per-course attendance rules">
+    <TABLE NAME="local_bbbattendance_course" COMMENT="Per-course attendance rules">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>

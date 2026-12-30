@@ -150,7 +150,7 @@ foreach (array_keys($plan) as $name) {
         $bbb = $DB->get_record('bigbluebuttonbn', ['id' => $bbb->id], '*', MUST_EXIST);
     }
     $DB->delete_records('bigbluebuttonbn_logs', ['bigbluebuttonbnid' => $bbb->id]);
-    $DB->delete_records('local_bbbatt_mark', ['bbbid' => $bbb->id]);
+    $DB->delete_records('local_bbbattendance_mark', ['bbbid' => $bbb->id]);
     $instances[$name] = $bbb;
 }
 

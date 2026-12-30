@@ -18,6 +18,9 @@ namespace local_bbbattendance;
 
 use local_bbbattendance\local\mark_store;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\task\recompute_attendance::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\task\recompute_course::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\observer::class)]
 /**
  * Scheduled recompute task, ad hoc task and meeting event observers.
  *
@@ -25,10 +28,10 @@ use local_bbbattendance\local\mark_store;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \local_bbbattendance\task\recompute_attendance
+ * @covers \local_bbbattendance\task\recompute_course
+ * @covers \local_bbbattendance\observer
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\task\recompute_attendance::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\task\recompute_course::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\observer::class)]
 final class task_test extends \advanced_testcase {
     public function test_scheduled_task_recomputes_courses_with_new_logs(): void {
         global $DB;
@@ -50,9 +53,9 @@ final class task_test extends \advanced_testcase {
         $output = ob_get_clean();
 
         $this->assertStringContainsString('for 1 course(s)', $output);
-        $this->assertSame(1, $DB->count_records('local_bbbatt_session', ['courseid' => $course->id]));
-        $this->assertSame(1, $DB->count_records('local_bbbatt_result', ['courseid' => $course->id]));
-        $this->assertSame(0, $DB->count_records('local_bbbatt_session', ['courseid' => $idle->id]));
+        $this->assertSame(1, $DB->count_records('local_bbbattendance_session', ['courseid' => $course->id]));
+        $this->assertSame(1, $DB->count_records('local_bbbattendance_result', ['courseid' => $course->id]));
+        $this->assertSame(0, $DB->count_records('local_bbbattendance_session', ['courseid' => $idle->id]));
     }
 
     public function test_scheduled_task_skips_old_evidence(): void {
@@ -70,7 +73,7 @@ final class task_test extends \advanced_testcase {
         ob_start();
         $task->execute();
         ob_end_clean();
-        $this->assertSame(0, $DB->count_records('local_bbbatt_session'));
+        $this->assertSame(0, $DB->count_records('local_bbbattendance_session'));
     }
 
     public function test_meeting_left_event_stores_mark_and_queues_recompute(): void {
@@ -90,7 +93,7 @@ final class task_test extends \advanced_testcase {
         ])->trigger();
 
         $this->assertSame(1, $DB->count_records(
-            'local_bbbatt_mark',
+            'local_bbbattendance_mark',
             ['bbbid' => $bbb->id, 'userid' => $student->id, 'marktype' => mark_store::TYPE_LEAVE]
         ));
         $queued = \core\task\manager::get_adhoc_tasks(task\recompute_course::class);
@@ -107,7 +110,7 @@ final class task_test extends \advanced_testcase {
         ob_start();
         $this->runAdhocTasks(task\recompute_course::class);
         ob_end_clean();
-        $att = $DB->get_record('local_bbbatt_att', ['userid' => $student->id], '*', MUST_EXIST);
+        $att = $DB->get_record('local_bbbattendance_att', ['userid' => $student->id], '*', MUST_EXIST);
         $this->assertGreaterThanOrEqual(1799, (int) $att->seconds);
         $this->assertNotEmpty($att->lastleave);
     }
@@ -134,9 +137,9 @@ final class task_test extends \advanced_testcase {
         ob_start();
         $this->runAdhocTasks(task\recompute_course::class);
         ob_end_clean();
-        $session = $DB->get_record('local_bbbatt_session', ['bbbid' => $bbb->id], '*', MUST_EXIST);
+        $session = $DB->get_record('local_bbbattendance_session', ['bbbid' => $bbb->id], '*', MUST_EXIST);
         $this->assertSame('marker', $session->endsource);
-        $this->assertEquals(100, $DB->get_field('local_bbbatt_att', 'percent', ['userid' => $student->id]));
+        $this->assertEquals(100, $DB->get_field('local_bbbattendance_att', 'percent', ['userid' => $student->id]));
     }
 
     public function test_deleting_activity_removes_its_rows(): void {
@@ -151,11 +154,11 @@ final class task_test extends \advanced_testcase {
         $gen->create_visit($bbb, $student->id, time() - 3600, time() - 60);
         $gen->create_end($bbb, time() - 60);
         (new local\recompute_service())->recompute_course($course->id);
-        $this->assertSame(1, $DB->count_records('local_bbbatt_session', ['bbbid' => $bbb->id]));
+        $this->assertSame(1, $DB->count_records('local_bbbattendance_session', ['bbbid' => $bbb->id]));
 
         course_delete_module($bbb->cmid);
-        $this->assertSame(0, $DB->count_records('local_bbbatt_session', ['bbbid' => $bbb->id]));
-        $this->assertSame(0, $DB->count_records('local_bbbatt_att', ['bbbid' => $bbb->id]));
-        $this->assertSame(0, $DB->count_records('local_bbbatt_mark', ['bbbid' => $bbb->id]));
+        $this->assertSame(0, $DB->count_records('local_bbbattendance_session', ['bbbid' => $bbb->id]));
+        $this->assertSame(0, $DB->count_records('local_bbbattendance_att', ['bbbid' => $bbb->id]));
+        $this->assertSame(0, $DB->count_records('local_bbbattendance_mark', ['bbbid' => $bbb->id]));
     }
 }

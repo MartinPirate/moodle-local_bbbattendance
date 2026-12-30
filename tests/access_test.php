@@ -16,6 +16,7 @@
 
 namespace local_bbbattendance;
 
+#[\PHPUnit\Framework\Attributes\CoversNothing]
 /**
  * Capability isolation: who can see and change attendance, and only in their own course.
  *
@@ -23,8 +24,8 @@ namespace local_bbbattendance;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @coversNothing
  */
-#[\PHPUnit\Framework\Attributes\CoversNothing]
 final class access_test extends \advanced_testcase {
     public function test_role_defaults(): void {
         $this->resetAfterTest();

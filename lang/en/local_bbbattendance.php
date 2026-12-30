@@ -75,8 +75,8 @@ $string['endsource_default'] = 'End assumed (no leaves logged)';
 $string['endsource_marker'] = 'Ended by moderator';
 $string['event_threshold_met'] = 'Live class attendance threshold met';
 $string['exportcsv'] = 'Export CSV';
-$string['gradeitemname'] = 'Live class attendance';
 $string['gradeiteminfo'] = 'Overall live class attendance, kept in sync by the BigBlueButton attendance plugin. Manual edits are overwritten at the next recompute.';
+$string['gradeitemname'] = 'Live class attendance';
 $string['grademethod'] = 'Overall attendance is';
 $string['grademethod_help'] = 'How a student\'s sessions add up to one overall percentage (also the gradebook value).
 

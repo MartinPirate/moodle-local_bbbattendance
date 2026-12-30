@@ -25,13 +25,13 @@ namespace local_bbbattendance\local;
  */
 final class attendance_store {
     /** @var string Sessions table. */
-    public const SESSIONS = 'local_bbbatt_session';
+    public const SESSIONS = 'local_bbbattendance_session';
     /** @var string Per-user per-session attendance table. */
-    public const ATTENDANCE = 'local_bbbatt_att';
+    public const ATTENDANCE = 'local_bbbattendance_att';
     /** @var string Per-user per-course results table. */
-    public const RESULTS = 'local_bbbatt_result';
+    public const RESULTS = 'local_bbbattendance_result';
     /** @var string Marks table. */
-    public const MARKS = 'local_bbbatt_mark';
+    public const MARKS = 'local_bbbattendance_mark';
 
     /**
      * Replace everything stored for one activity with freshly detected sessions.
@@ -131,7 +131,7 @@ final class attendance_store {
     public function delete_course(int $courseid): void {
         global $DB;
         $transaction = $DB->start_delegated_transaction();
-        foreach ([self::ATTENDANCE, self::SESSIONS, self::MARKS, self::RESULTS, 'local_bbbatt_course'] as $table) {
+        foreach ([self::ATTENDANCE, self::SESSIONS, self::MARKS, self::RESULTS, 'local_bbbattendance_course'] as $table) {
             $DB->delete_records($table, ['courseid' => $courseid]);
         }
         $transaction->allow_commit();

@@ -25,7 +25,7 @@ namespace local_bbbattendance\local;
  *  - bigbluebuttonbn_logs 'Logout' rows (written by some BBB integrations / imports);
  *  - bigbluebuttonbn_logs 'Summary' rows (learning-analytics callback after the
  *    meeting; their meta may carry per-attendee joins/leaves arrays);
- *  - local_bbbatt_mark rows, written by this plugin's observers for the core
+ *  - local_bbbattendance_mark rows, written by this plugin's observers for the core
  *    meeting_left and meeting_ended events, which core only sends to the logstore.
  *
  * @package    local_bbbattendance
@@ -75,7 +75,7 @@ final class log_reader {
         $rs->close();
 
         $marks = $DB->get_recordset(
-            'local_bbbatt_mark',
+            'local_bbbattendance_mark',
             ['bbbid' => $bbbid],
             'timecreated ASC, id ASC',
             'id, userid, marktype, timecreated'
@@ -105,7 +105,7 @@ final class log_reader {
                  WHERE b.course = :courseid
                    AND (EXISTS (SELECT 1 FROM {bigbluebuttonbn_logs} l
                                  WHERE l.bigbluebuttonbnid = b.id AND l.log IN (:j, :o, :s))
-                        OR EXISTS (SELECT 1 FROM {local_bbbatt_mark} m WHERE m.bbbid = b.id))
+                        OR EXISTS (SELECT 1 FROM {local_bbbattendance_mark} m WHERE m.bbbid = b.id))
               ORDER BY b.id";
         return array_map('intval', $DB->get_fieldset_sql($sql, ['courseid' => $courseid, 'j' => self::LOG_JOIN,
             'o' => self::LOG_LOGOUT, 's' => self::LOG_SUMMARY]));
@@ -124,7 +124,7 @@ final class log_reader {
                  WHERE l.timecreated >= :since1 AND l.log IN (:j, :o, :s)
                  UNION
                 SELECT DISTINCT m.courseid
-                  FROM {local_bbbatt_mark} m
+                  FROM {local_bbbattendance_mark} m
                  WHERE m.timecreated >= :since2";
         return array_values(array_unique(array_map('intval', $DB->get_fieldset_sql($sql, ['since1' => $since,
             'since2' => $since, 'j' => self::LOG_JOIN, 'o' => self::LOG_LOGOUT, 's' => self::LOG_SUMMARY]))));

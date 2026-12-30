@@ -18,6 +18,7 @@ namespace local_bbbattendance;
 
 use local_bbbattendance\local\interval_math;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\interval_math::class)]
 /**
  * Interval merging and percentage maths.
  *
@@ -25,8 +26,8 @@ use local_bbbattendance\local\interval_math;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \local_bbbattendance\local\interval_math
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\interval_math::class)]
 final class interval_math_test extends \basic_testcase {
     /**
      * Merge cases.
@@ -52,6 +53,7 @@ final class interval_math_test extends \basic_testcase {
      *
      * @param array $input
      * @param array $expected
+     * @dataProvider merge_provider
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('merge_provider')]
     public function test_merge(array $input, array $expected): void {

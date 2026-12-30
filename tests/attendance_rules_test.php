@@ -19,6 +19,7 @@ namespace local_bbbattendance;
 use local_bbbattendance\local\attendance_rules;
 use local_bbbattendance\local\course_config;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\attendance_rules::class)]
 /**
  * Threshold and aggregation rules.
  *
@@ -26,8 +27,8 @@ use local_bbbattendance\local\course_config;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \local_bbbattendance\local\attendance_rules
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\local\attendance_rules::class)]
 final class attendance_rules_test extends \basic_testcase {
     /**
      * Presence threshold cases.
@@ -52,6 +53,7 @@ final class attendance_rules_test extends \basic_testcase {
      * @param float $percent
      * @param int $threshold
      * @param bool $expected
+     * @dataProvider presence_provider
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('presence_provider')]
     public function test_is_present(float $percent, int $threshold, bool $expected): void {

@@ -30,7 +30,7 @@ final class mark_store {
     public const TYPE_END = 'end';
 
     /** @var string Table name. */
-    private const TABLE = 'local_bbbatt_mark';
+    private const TABLE = 'local_bbbattendance_mark';
 
     /**
      * Record a mark.

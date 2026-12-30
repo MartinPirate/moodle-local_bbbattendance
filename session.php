@@ -33,7 +33,7 @@ $id = required_param('id', PARAM_INT);
 $download = optional_param('download', '', PARAM_ALPHA);
 
 $session = $DB->get_record_sql("SELECT s.*, b.name AS bbbname
-                                  FROM {local_bbbatt_session} s
+                                  FROM {local_bbbattendance_session} s
                                   JOIN {bigbluebuttonbn} b ON b.id = s.bbbid AND b.course = s.courseid
                                  WHERE s.id = :id", ['id' => $id], MUST_EXIST);
 $course = get_course($session->courseid);

@@ -30,7 +30,7 @@ final class course_config {
     public const METHOD_MINUTES = 'minutes';
 
     /** @var string Table holding per-course overrides. */
-    private const TABLE = 'local_bbbatt_course';
+    private const TABLE = 'local_bbbattendance_course';
 
     /**
      * Constructor.

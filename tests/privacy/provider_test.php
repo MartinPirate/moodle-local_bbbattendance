@@ -24,6 +24,7 @@ use core_privacy\tests\provider_testcase;
 use local_bbbattendance\local\mark_store;
 use local_bbbattendance\local\recompute_service;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\privacy\provider::class)]
 /**
  * Privacy provider.
  *
@@ -31,8 +32,8 @@ use local_bbbattendance\local\recompute_service;
  * @category   test
  * @copyright  2026 Martin Kiragu <sirmartins6@gmail.com>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers \local_bbbattendance\privacy\provider
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_bbbattendance\privacy\provider::class)]
 final class provider_test extends provider_testcase {
     /** @var \stdClass */
     private \stdClass $course;
@@ -116,12 +117,12 @@ final class provider_test extends provider_testcase {
         global $DB;
         $context = \context_course::instance($this->course->id);
         provider::delete_data_for_user(new approved_contextlist($this->u1, 'local_bbbattendance', [$context->id]));
-        foreach (['local_bbbatt_att', 'local_bbbatt_result', 'local_bbbatt_mark'] as $table) {
+        foreach (['local_bbbattendance_att', 'local_bbbattendance_result', 'local_bbbattendance_mark'] as $table) {
             $this->assertSame(0, $DB->count_records($table, ['courseid' => $this->course->id, 'userid' => $this->u1->id]));
             $this->assertGreaterThan(0, $DB->count_records($table, ['courseid' => $this->othercourse->id,
                 'userid' => $this->u1->id]), "Other course kept in $table");
         }
-        $this->assertGreaterThan(0, $DB->count_records('local_bbbatt_att', ['courseid' => $this->course->id,
+        $this->assertGreaterThan(0, $DB->count_records('local_bbbattendance_att', ['courseid' => $this->course->id,
             'userid' => $this->u2->id]));
     }
 
@@ -129,17 +130,17 @@ final class provider_test extends provider_testcase {
         global $DB;
         $context = \context_course::instance($this->course->id);
         provider::delete_data_for_users(new approved_userlist($context, 'local_bbbattendance', [$this->u2->id]));
-        $this->assertSame(0, $DB->count_records('local_bbbatt_att', ['courseid' => $this->course->id,
+        $this->assertSame(0, $DB->count_records('local_bbbattendance_att', ['courseid' => $this->course->id,
             'userid' => $this->u2->id]));
-        $this->assertGreaterThan(0, $DB->count_records('local_bbbatt_att', ['courseid' => $this->course->id,
+        $this->assertGreaterThan(0, $DB->count_records('local_bbbattendance_att', ['courseid' => $this->course->id,
             'userid' => $this->u1->id]));
     }
 
     public function test_delete_data_for_all_users_in_context(): void {
         global $DB;
         provider::delete_data_for_all_users_in_context(\context_course::instance($this->course->id));
-        $this->assertSame(0, $DB->count_records('local_bbbatt_att', ['courseid' => $this->course->id]));
-        $this->assertSame(0, $DB->count_records('local_bbbatt_result', ['courseid' => $this->course->id]));
-        $this->assertGreaterThan(0, $DB->count_records('local_bbbatt_att', ['courseid' => $this->othercourse->id]));
+        $this->assertSame(0, $DB->count_records('local_bbbattendance_att', ['courseid' => $this->course->id]));
+        $this->assertSame(0, $DB->count_records('local_bbbattendance_result', ['courseid' => $this->course->id]));
+        $this->assertGreaterThan(0, $DB->count_records('local_bbbattendance_att', ['courseid' => $this->othercourse->id]));
     }
 }
