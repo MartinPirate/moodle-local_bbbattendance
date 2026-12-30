@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/MartinPirate/moodle-local_bbbattendance/actions/workflows/moodle-ci.yml/badge.svg)
 
-**Requirements:** Moodle 5.0 · PHP 8.2+ · core `mod_bigbluebuttonbn` · **Maturity:** Beta (0.1.0)
+**Requirements:** Moodle 5.0 · PHP 8.2+ · core `mod_bigbluebuttonbn` · **Maturity:** Beta (0.1.1)
 
 ![Course attendance report: KPI cards, attendance rate per session, student table and session list](docs/screenshots/01-course-report.png)
 
@@ -397,7 +397,7 @@ Mustache lint, Grunt (allowed to fail: the plugin has no AMD modules), and PHPUn
 
 ## Status and roadmap
 
-Beta (0.1.0). The computation, reports, gradebook column, completion signal and Privacy API are
+Beta (0.1.1). The computation, reports, gradebook column, completion signal and Privacy API are
 complete and covered by tests. It has been run against seeded demo data, not yet against a large
 production site, and has only been tested on Moodle 5.0.
 
