@@ -52,9 +52,13 @@ final class log_reader {
 
         [$insql, $params] = $DB->get_in_or_equal([self::LOG_JOIN, self::LOG_LOGOUT, self::LOG_SUMMARY], SQL_PARAMS_NAMED);
         $params['bbbid'] = $bbbid;
-        $rs = $DB->get_recordset_select('bigbluebuttonbn_logs',
+        $rs = $DB->get_recordset_select(
+            'bigbluebuttonbn_logs',
             "bigbluebuttonbnid = :bbbid AND userid IS NOT NULL AND userid > 0 AND log $insql",
-            $params, 'timecreated ASC, id ASC', 'id, userid, timecreated, log, meta');
+            $params,
+            'timecreated ASC, id ASC',
+            'id, userid, timecreated, log, meta'
+        );
         foreach ($rs as $row) {
             switch ($row->log) {
                 case self::LOG_JOIN:
@@ -70,8 +74,12 @@ final class log_reader {
         }
         $rs->close();
 
-        $marks = $DB->get_recordset('local_bbbatt_mark', ['bbbid' => $bbbid], 'timecreated ASC, id ASC',
-            'id, userid, marktype, timecreated');
+        $marks = $DB->get_recordset(
+            'local_bbbatt_mark',
+            ['bbbid' => $bbbid],
+            'timecreated ASC, id ASC',
+            'id, userid, marktype, timecreated'
+        );
         foreach ($marks as $mark) {
             if ($mark->marktype === mark_store::TYPE_END) {
                 $events[] = $this->event(0, session_detector::END, (int) $mark->timecreated);

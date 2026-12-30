@@ -39,12 +39,19 @@ class course_report implements \renderable, \templatable {
      * @param bool $canmanage
      */
     public function __construct(
+        /** @var \stdClass Course. */
         private readonly \stdClass $course,
+        /** @var course_config Config. */
         private readonly course_config $config,
+        /** @var int selected activity, 0 = all */
         private readonly int $bbbid,
+        /** @var array bbbid => name */
         private readonly array $activities,
+        /** @var array attendance_summary::per_user() */
         private readonly array $peruser,
+        /** @var array attendance_summary::per_session() */
         private readonly array $persession,
+        /** @var bool Canmanage. */
         private readonly bool $canmanage,
     ) {
     }
@@ -182,8 +189,10 @@ class course_report implements \renderable, \templatable {
      */
     private function build_chart(array $labels, array $rates, array $avgtimes): \core\chart_bar {
         $chart = new \core\chart_bar();
-        $present = new \core\chart_series(get_string('chart_presentrate', 'local_bbbattendance', $this->config->threshold),
-            $rates);
+        $present = new \core\chart_series(
+            get_string('chart_presentrate', 'local_bbbattendance', $this->config->threshold),
+            $rates
+        );
         $present->set_color('#0f6cbf');
         $avg = new \core\chart_series(get_string('chart_avgtime', 'local_bbbattendance'), $avgtimes);
         $avg->set_type(\core\chart_series::TYPE_LINE);

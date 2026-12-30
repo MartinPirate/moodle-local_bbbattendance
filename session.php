@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-
 /**
  * One live session in detail.
  *
@@ -82,10 +81,14 @@ $PAGE->set_context($context);
 $PAGE->set_pagelayout('report');
 $PAGE->set_title($title . ' | ' . format_string($course->shortname));
 $PAGE->set_heading(format_string($course->fullname));
-$PAGE->navbar->add(get_string('reportname', 'local_bbbattendance'),
-    new moodle_url('/local/bbbattendance/report.php', ['courseid' => $course->id]));
-$PAGE->navbar->add(format_string($session->bbbname),
-    new moodle_url('/local/bbbattendance/report.php', ['courseid' => $course->id, 'bbbid' => $session->bbbid]));
+$PAGE->navbar->add(
+    get_string('reportname', 'local_bbbattendance'),
+    new moodle_url('/local/bbbattendance/report.php', ['courseid' => $course->id])
+);
+$PAGE->navbar->add(
+    format_string($session->bbbname),
+    new moodle_url('/local/bbbattendance/report.php', ['courseid' => $course->id, 'bbbid' => $session->bbbid])
+);
 $PAGE->navbar->add(format::datetime((int) $session->sessionstart));
 
 $report = new session_report($session, $config, $rows);

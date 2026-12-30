@@ -35,9 +35,19 @@ final class attendance_summary {
     public function tracked_users(int $courseid): array {
         $context = \context_course::instance($courseid);
         $fields = 'u.id, u.email, u.idnumber, ' . implode(', ', array_map(
-            static fn(string $f): string => 'u.' . $f, \core_user\fields::get_name_fields()));
-        return get_enrolled_users($context, 'local/bbbattendance:betracked', 0, $fields, 'u.lastname, u.firstname', 0, 0,
-            true);
+            static fn(string $f): string => 'u.' . $f,
+            \core_user\fields::get_name_fields()
+        ));
+        return get_enrolled_users(
+            $context,
+            'local/bbbattendance:betracked',
+            0,
+            $fields,
+            'u.lastname, u.firstname',
+            0,
+            0,
+            true
+        );
     }
 
     /**
@@ -165,8 +175,12 @@ final class attendance_summary {
     public function session_rows(\stdClass $session): array {
         global $DB;
         $users = $this->tracked_users((int) $session->courseid);
-        $att = $DB->get_records(attendance_store::ATTENDANCE, ['sessionid' => $session->id, 'courseid' => $session->courseid],
-            '', 'userid, seconds, percent, present, joincount, firstjoin, lastleave');
+        $att = $DB->get_records(
+            attendance_store::ATTENDANCE,
+            ['sessionid' => $session->id, 'courseid' => $session->courseid],
+            '',
+            'userid, seconds, percent, present, joincount, firstjoin, lastleave'
+        );
         $rows = [];
         foreach ($users as $userid => $user) {
             $rows[] = (object) ['user' => $user, 'att' => $att[$userid] ?? null];

@@ -70,8 +70,10 @@ class grade_pusher {
             if ($item->update_final_grade((int) $userid, $value, self::SOURCE)) {
                 $changed++;
             } else {
-                debugging("local_bbbattendance: could not write grade for user $userid in course $courseid",
-                    DEBUG_DEVELOPER);
+                debugging(
+                    "local_bbbattendance: could not write grade for user $userid in course $courseid",
+                    DEBUG_DEVELOPER
+                );
             }
         }
         return $changed;

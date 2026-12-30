@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-
 /**
  * Live class attendance report for a course, or for one BigBlueButton activity.
  *
@@ -53,8 +52,12 @@ if ($action === 'recompute') {
     require_sesskey();
     require_capability('local/bbbattendance:manage', $context);
     $stats = (new recompute_service())->recompute_course($course->id);
-    redirect($url, get_string('recomputed', 'local_bbbattendance', (object) $stats), null,
-        \core\output\notification::NOTIFY_SUCCESS);
+    redirect(
+        $url,
+        get_string('recomputed', 'local_bbbattendance', (object) $stats),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
 }
 
 $config = course_config::for_course($course->id);
@@ -102,8 +105,15 @@ if ($bbbid) {
     $PAGE->navbar->add(format_string($activities[$bbbid]));
 }
 
-$report = new course_report($course, $config, $bbbid, $activities, $peruser, $summary->per_session($course->id, $bbbid ?: null),
-    has_capability('local/bbbattendance:manage', $context));
+$report = new course_report(
+    $course,
+    $config,
+    $bbbid,
+    $activities,
+    $peruser,
+    $summary->per_session($course->id, $bbbid ?: null),
+    has_capability('local/bbbattendance:manage', $context)
+);
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading($bbbid ? format_string($activities[$bbbid]) : $title);

@@ -40,10 +40,15 @@ class recompute_service {
      * @param completion_signal $completion
      */
     public function __construct(
+        /** @var log_reader Reader. */
         private readonly log_reader $reader = new log_reader(),
+        /** @var attendance_store Store. */
         private readonly attendance_store $store = new attendance_store(),
+        /** @var attendance_summary Summary. */
         private readonly attendance_summary $summary = new attendance_summary(),
+        /** @var grade_pusher Grades. */
         private readonly grade_pusher $grades = new grade_pusher(),
+        /** @var completion_signal Completion. */
         private readonly completion_signal $completion = new completion_signal(),
     ) {
     }

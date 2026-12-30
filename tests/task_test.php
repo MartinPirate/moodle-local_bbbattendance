@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-
 namespace local_bbbattendance;
 
 use local_bbbattendance\local\mark_store;
@@ -90,8 +89,10 @@ final class task_test extends \advanced_testcase {
             'objectid' => $bbb->id,
         ])->trigger();
 
-        $this->assertSame(1, $DB->count_records('local_bbbatt_mark',
-            ['bbbid' => $bbb->id, 'userid' => $student->id, 'marktype' => mark_store::TYPE_LEAVE]));
+        $this->assertSame(1, $DB->count_records(
+            'local_bbbatt_mark',
+            ['bbbid' => $bbb->id, 'userid' => $student->id, 'marktype' => mark_store::TYPE_LEAVE]
+        ));
         $queued = \core\task\manager::get_adhoc_tasks(task\recompute_course::class);
         $this->assertCount(1, $queued);
 

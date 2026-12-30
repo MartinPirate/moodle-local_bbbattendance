@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-
 namespace local_bbbattendance\form;
 
 defined('MOODLE_INTERNAL') || die();
@@ -48,20 +47,36 @@ class course_settings extends \moodleform {
         $mform->setExpanded('rules');
         $mform->addElement('select', 'threshold', get_string('threshold', 'local_bbbattendance'), $percent);
         $mform->addHelpButton('threshold', 'threshold', 'local_bbbattendance');
-        $mform->addElement('select', 'grademethod', get_string('grademethod', 'local_bbbattendance'),
-            course_config::method_options());
+        $mform->addElement(
+            'select',
+            'grademethod',
+            get_string('grademethod', 'local_bbbattendance'),
+            course_config::method_options()
+        );
         $mform->addHelpButton('grademethod', 'grademethod', 'local_bbbattendance');
 
         $mform->addElement('header', 'outputs', get_string('settings_outputs', 'local_bbbattendance'));
         $mform->setExpanded('outputs');
-        $mform->addElement('advcheckbox', 'pushgrades', get_string('pushgrades', 'local_bbbattendance'),
-            get_string('pushgrades_label', 'local_bbbattendance'));
+        $mform->addElement(
+            'advcheckbox',
+            'pushgrades',
+            get_string('pushgrades', 'local_bbbattendance'),
+            get_string('pushgrades_label', 'local_bbbattendance')
+        );
         $mform->addHelpButton('pushgrades', 'pushgrades', 'local_bbbattendance');
-        $mform->addElement('select', 'completionthreshold', get_string('completionthreshold', 'local_bbbattendance'),
-            $percent);
+        $mform->addElement(
+            'select',
+            'completionthreshold',
+            get_string('completionthreshold', 'local_bbbattendance'),
+            $percent
+        );
         $mform->addHelpButton('completionthreshold', 'completionthreshold', 'local_bbbattendance');
-        $mform->addElement('select', 'linkedcmid', get_string('linkedcm', 'local_bbbattendance'),
-            self::linkable_activities($courseid));
+        $mform->addElement(
+            'select',
+            'linkedcmid',
+            get_string('linkedcm', 'local_bbbattendance'),
+            self::linkable_activities($courseid)
+        );
         $mform->addHelpButton('linkedcmid', 'linkedcm', 'local_bbbattendance');
 
         $mform->addElement('hidden', 'courseid', $courseid);

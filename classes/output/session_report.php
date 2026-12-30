@@ -38,8 +38,11 @@ class session_report implements \renderable, \templatable {
      * @param array $rows attendance_summary::session_rows()
      */
     public function __construct(
+        /** @var \stdClass session record (with bbbname) */
         private readonly \stdClass $session,
+        /** @var course_config Config. */
         private readonly course_config $config,
+        /** @var array attendance_summary::session_rows() */
         private readonly array $rows,
     ) {
     }

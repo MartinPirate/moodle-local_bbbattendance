@@ -36,7 +36,6 @@ class provider implements
     \core_privacy\local\metadata\provider,
     \core_privacy\local\request\core_userlist_provider,
     \core_privacy\local\request\plugin\provider {
-
     /** @var string[] Tables with a userid column, all scoped by courseid. */
     private const USER_TABLES = ['local_bbbatt_att', 'local_bbbatt_result', 'local_bbbatt_mark'];
 
@@ -100,8 +99,11 @@ class provider implements
             return;
         }
         foreach (self::USER_TABLES as $table) {
-            $userlist->add_from_sql('userid', "SELECT userid FROM {{$table}} WHERE courseid = :courseid AND userid IS NOT NULL",
-                ['courseid' => $context->instanceid]);
+            $userlist->add_from_sql(
+                'userid',
+                "SELECT userid FROM {{$table}} WHERE courseid = :courseid AND userid IS NOT NULL",
+                ['courseid' => $context->instanceid]
+            );
         }
     }
 
@@ -126,8 +128,12 @@ class provider implements
                                                WHERE a.courseid = :courseid AND a.userid = :userid
                                             ORDER BY s.sessionstart", ['courseid' => $courseid, 'userid' => $userid]);
             $result = $DB->get_record('local_bbbatt_result', ['courseid' => $courseid, 'userid' => $userid]);
-            $marks = $DB->get_records('local_bbbatt_mark', ['courseid' => $courseid, 'userid' => $userid], 'timecreated',
-                'id, marktype, timecreated');
+            $marks = $DB->get_records(
+                'local_bbbatt_mark',
+                ['courseid' => $courseid, 'userid' => $userid],
+                'timecreated',
+                'id, marktype, timecreated'
+            );
             if (!$sessions && !$result && !$marks) {
                 continue;
             }
@@ -167,8 +173,11 @@ class provider implements
             return;
         }
         foreach (self::USER_TABLES as $table) {
-            $DB->delete_records_select($table, 'courseid = :courseid AND userid IS NOT NULL',
-                ['courseid' => $context->instanceid]);
+            $DB->delete_records_select(
+                $table,
+                'courseid = :courseid AND userid IS NOT NULL',
+                ['courseid' => $context->instanceid]
+            );
         }
     }
 

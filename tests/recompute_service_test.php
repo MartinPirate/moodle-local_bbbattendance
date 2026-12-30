@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-
 namespace local_bbbattendance;
 
 use local_bbbattendance\event\attendance_threshold_met;
@@ -104,8 +103,10 @@ final class recompute_service_test extends \advanced_testcase {
         course_config::save($this->course->id, (object) ['threshold' => 50, 'completionthreshold' => 70,
             'grademethod' => 'sessions', 'pushgrades' => 1, 'linkedcmid' => 0]);
         (new recompute_service())->recompute_course($this->course->id);
-        $this->assertSame(2, (int) $DB->get_field_sql('SELECT SUM(present) FROM {local_bbbatt_att} WHERE userid = ?',
-            [$this->s['b']->id]));
+        $this->assertSame(2, (int) $DB->get_field_sql(
+            'SELECT SUM(present) FROM {local_bbbatt_att} WHERE userid = ?',
+            [$this->s['b']->id]
+        ));
     }
 
     public function test_grades_are_pushed_to_gradebook(): void {
@@ -153,8 +154,10 @@ final class recompute_service_test extends \advanced_testcase {
 
         $sink = $this->redirectEvents();
         (new recompute_service())->recompute_course($this->course->id);
-        $events = array_values(array_filter($sink->get_events(),
-            static fn($e) => $e instanceof attendance_threshold_met));
+        $events = array_values(array_filter(
+            $sink->get_events(),
+            static fn($e) => $e instanceof attendance_threshold_met
+        ));
         $this->assertCount(1, $events);
         $this->assertEquals($this->s['a']->id, $events[0]->relateduserid);
 
@@ -162,8 +165,11 @@ final class recompute_service_test extends \advanced_testcase {
         $cm = get_fast_modinfo($this->course->id)->get_cm($page->cmid);
         $this->assertEquals(COMPLETION_COMPLETE, $completion->get_data($cm, false, $this->s['a']->id)->completionstate);
         $this->assertEquals(COMPLETION_INCOMPLETE, $completion->get_data($cm, false, $this->s['b']->id)->completionstate);
-        $this->assertEquals(1, $DB->get_field('local_bbbatt_result', 'completed',
-            ['courseid' => $this->course->id, 'userid' => $this->s['a']->id]));
+        $this->assertEquals(1, $DB->get_field(
+            'local_bbbatt_result',
+            'completed',
+            ['courseid' => $this->course->id, 'userid' => $this->s['a']->id]
+        ));
 
         // Recomputing again must not fire the event a second time.
         $sink->clear();
@@ -178,12 +184,20 @@ final class recompute_service_test extends \advanced_testcase {
         $this->seed_two_sessions();
         $service = new recompute_service();
         $service->recompute_course($this->course->id);
-        $before = $DB->get_fieldset_select('local_bbbatt_session', 'id', 'bbbid = ? ORDER BY sessionstart',
-            [$this->bbb->id]);
+        $before = $DB->get_fieldset_select(
+            'local_bbbatt_session',
+            'id',
+            'bbbid = ? ORDER BY sessionstart',
+            [$this->bbb->id]
+        );
 
         $service->recompute_course($this->course->id);
-        $after = $DB->get_fieldset_select('local_bbbatt_session', 'id', 'bbbid = ? ORDER BY sessionstart',
-            [$this->bbb->id]);
+        $after = $DB->get_fieldset_select(
+            'local_bbbatt_session',
+            'id',
+            'bbbid = ? ORDER BY sessionstart',
+            [$this->bbb->id]
+        );
         $this->assertSame($before, $after);
 
         // Remove the second week's evidence: its session disappears with its rows.
@@ -219,8 +233,11 @@ final class recompute_service_test extends \advanced_testcase {
         $this->seed_two_sessions();
 
         (new recompute_service())->recompute_course($this->course->id);
-        $this->assertSame(0, $DB->count_records('local_bbbatt_session', ['courseid' => $other->id]),
-            'Recomputing one course must not touch another');
+        $this->assertSame(
+            0,
+            $DB->count_records('local_bbbatt_session', ['courseid' => $other->id]),
+            'Recomputing one course must not touch another'
+        );
         $peruser = (new local\attendance_summary())->per_user(course_config::for_course($this->course->id));
         $this->assertSame(0, $peruser[$this->s['b']->id]->attended);
     }

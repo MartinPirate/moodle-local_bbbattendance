@@ -1,5 +1,7 @@
 # BigBlueButton attendance for Moodle (`local_bbbattendance`)
 
+**Requirements:** Moodle 5.0 · PHP 8.2+ · core `mod_bigbluebuttonbn` · **Maturity:** Beta (0.1.0) · [![Moodle plugin CI](https://github.com/MartinPirate/moodle-local_bbbattendance/actions/workflows/moodle-ci.yml/badge.svg)](https://github.com/MartinPirate/moodle-local_bbbattendance/actions/workflows/moodle-ci.yml)
+
 Turns the join/leave trail of Moodle's built-in BigBlueButton activity into real attendance. You get minutes present per student per session, a present/absent call against a threshold you set, and teacher reports with charts and CSV export. The plugin also adds a gradebook column and a completion signal.
 
 ![Course attendance report](docs/screenshots/01-course-report.png)
@@ -65,14 +67,32 @@ Grades: Moodle accepts *raw* grades only from activity modules (`grade_item::is_
 
 ## Install
 
-Requires Moodle 5.0+ (`2025041400`) and the bundled `mod_bigbluebuttonbn`.
+Requires Moodle 5.0 (`2025041400`) and the bundled `mod_bigbluebuttonbn`, enabled under
+*Site administration > Plugins > Activity modules > Manage activities*.
+
+**From the Moodle plugins directory** (after approval): download the ZIP from
+<https://moodle.org/plugins/local_bbbattendance>, or install it from *Site administration > Plugins > Install plugins*.
+
+**From a ZIP**: download the latest release ZIP from
+<https://github.com/MartinPirate/moodle-local_bbbattendance/releases> and upload it under
+*Site administration > Plugins > Install plugins*. The ZIP holds a single `bbbattendance/` folder.
+
+**From Git**:
 
 ```bash
-git clone <this repo> /path/to/moodle/local/bbbattendance
+cd /path/to/moodle
+git clone https://github.com/MartinPirate/moodle-local_bbbattendance.git local/bbbattendance
 php admin/cli/upgrade.php --non-interactive
 ```
 
-Site defaults are under *Site administration → Plugins → Local plugins → BigBlueButton attendance*. Course rules are under *Course → More → Live class attendance → Attendance rules*.
+Either way, finish the install at *Site administration > Notifications* (or with the CLI upgrade above).
+
+## Configuration
+
+- Site defaults: *Site administration > Plugins > Local plugins > BigBlueButton attendance*
+  (present threshold, session gap, assumed session length, overall method, gradebook and completion).
+- Course rules: *Course > More > Live class attendance > Attendance rules*.
+- Reports: *Course > More > Live class attendance*.
 
 ### Demo data (no BigBlueButton server needed)
 
@@ -115,7 +135,20 @@ vendor/bin/phpunit --testsuite local_bbbattendance_testsuite
 - Group mode is not taken into account: all groups of an activity share its sessions.
 - The y-axis of the core bar chart tops out just above the data rather than at 100 %. Moodle's Chart.js adapter passes `ticks.max`, which Chart.js 4 ignores.
 
-## License
+## Privacy
+
+The plugin reads BigBlueButton join records that core already stores and writes, per student and
+session, the seconds present, percentage and present/absent result (`local_bbbatt_att`), the overall
+attendance and completion state (`local_bbbatt_result`), leave/end marks from BigBlueButton events
+(`local_bbbatt_mark`) and the attendance grade.
+Nothing is sent outside the Moodle site. The Privacy API provider exports the data and deletes it per
+user, per list of users and per context.
+
+## Issues and support
+
+Report bugs and feature requests at <https://github.com/MartinPirate/moodle-local_bbbattendance/issues>.
+
+## Licence
 
 GNU GPL v3 or later. See [LICENSE](LICENSE).
 

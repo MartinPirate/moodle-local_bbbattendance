@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-
 /**
  * Per-course attendance rules.
  *
@@ -63,8 +62,12 @@ if ($form->is_cancelled()) {
 } else if ($data = $form->get_data()) {
     course_config::save($course->id, $data);
     $stats = (new recompute_service())->recompute_course($course->id);
-    redirect($reporturl, get_string('settingssaved', 'local_bbbattendance', (object) $stats), null,
-        \core\output\notification::NOTIFY_SUCCESS);
+    redirect(
+        $reporturl,
+        get_string('settingssaved', 'local_bbbattendance', (object) $stats),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
 }
 
 echo $OUTPUT->header();

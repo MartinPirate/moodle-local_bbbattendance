@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-
 /**
  * Site-wide defaults for local_bbbattendance.
  *
@@ -30,38 +29,67 @@ if ($hassiteconfig) {
     $ADMIN->add('localplugins', $settings);
 
     if ($ADMIN->fulltree) {
-        $settings->add(new admin_setting_heading('local_bbbattendance/rules',
+        $settings->add(new admin_setting_heading(
+            'local_bbbattendance/rules',
             new lang_string('settings_rules', 'local_bbbattendance'),
-            new lang_string('settings_rules_desc', 'local_bbbattendance')));
+            new lang_string('settings_rules_desc', 'local_bbbattendance')
+        ));
 
         $percent = [];
         foreach (range(5, 100, 5) as $value) {
             $percent[$value] = $value . ' %';
         }
-        $settings->add(new admin_setting_configselect('local_bbbattendance/threshold',
+        $settings->add(new admin_setting_configselect(
+            'local_bbbattendance/threshold',
             new lang_string('threshold', 'local_bbbattendance'),
-            new lang_string('threshold_help', 'local_bbbattendance'), 70, $percent));
-        $settings->add(new admin_setting_configselect('local_bbbattendance/completionthreshold',
+            new lang_string('threshold_help', 'local_bbbattendance'),
+            70,
+            $percent
+        ));
+        $settings->add(new admin_setting_configselect(
+            'local_bbbattendance/completionthreshold',
             new lang_string('completionthreshold', 'local_bbbattendance'),
-            new lang_string('completionthreshold_help', 'local_bbbattendance'), 70, $percent));
-        $settings->add(new admin_setting_configselect('local_bbbattendance/grademethod',
+            new lang_string('completionthreshold_help', 'local_bbbattendance'),
+            70,
+            $percent
+        ));
+        $settings->add(new admin_setting_configselect(
+            'local_bbbattendance/grademethod',
             new lang_string('grademethod', 'local_bbbattendance'),
-            new lang_string('grademethod_help', 'local_bbbattendance'), 'sessions', [
+            new lang_string('grademethod_help', 'local_bbbattendance'),
+            'sessions',
+            [
                 'sessions' => new lang_string('grademethod_sessions', 'local_bbbattendance'),
                 'minutes' => new lang_string('grademethod_minutes', 'local_bbbattendance'),
-            ]));
-        $settings->add(new admin_setting_configcheckbox('local_bbbattendance/pushgrades',
+            ]
+        ));
+        $settings->add(new admin_setting_configcheckbox(
+            'local_bbbattendance/pushgrades',
             new lang_string('pushgrades', 'local_bbbattendance'),
-            new lang_string('pushgrades_help', 'local_bbbattendance'), 1));
+            new lang_string('pushgrades_help', 'local_bbbattendance'),
+            1
+        ));
 
-        $settings->add(new admin_setting_heading('local_bbbattendance/detection',
+        $settings->add(new admin_setting_heading(
+            'local_bbbattendance/detection',
             new lang_string('settings_detection', 'local_bbbattendance'),
-            new lang_string('settings_detection_desc', 'local_bbbattendance')));
-        $settings->add(new admin_setting_configtext('local_bbbattendance/sessiongap',
+            new lang_string('settings_detection_desc', 'local_bbbattendance')
+        ));
+        $settings->add(new admin_setting_configtext(
+            'local_bbbattendance/sessiongap',
             new lang_string('sessiongap', 'local_bbbattendance'),
-            new lang_string('sessiongap_desc', 'local_bbbattendance'), 60, PARAM_INT, 5));
-        $settings->add(new admin_setting_configtext('local_bbbattendance/defaultduration',
+            new lang_string('sessiongap_desc', 'local_bbbattendance'),
+            60,
+            PARAM_INT,
+            5
+        ));
+        $settings->add(new admin_setting_configtext(
+            'local_bbbattendance/defaultduration',
             new lang_string('defaultduration', 'local_bbbattendance'),
-            new lang_string('defaultduration_desc', 'local_bbbattendance'), 60, PARAM_INT, 5));
+            new lang_string('defaultduration_desc', 'local_bbbattendance'),
+            60,
+            PARAM_INT,
+            5
+        ));
     }
 }

@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-
 namespace local_bbbattendance\privacy;
 
 use core_privacy\local\request\approved_contextlist;
@@ -62,8 +61,13 @@ final class provider_test extends provider_testcase {
             if ((int) $course->id === (int) $this->course->id) {
                 $gen->create_visit($bbb, $this->u2->id, $t, $t + 1200);
             }
-            (new mark_store())->add(mark_store::TYPE_LEAVE, (int) $course->id, (int) $bbb->id, (int) $this->u1->id,
-                $t + 3600);
+            (new mark_store())->add(
+                mark_store::TYPE_LEAVE,
+                (int) $course->id,
+                (int) $bbb->id,
+                (int) $this->u1->id,
+                $t + 3600
+            );
             $gen->create_end($bbb, $t + 3600);
             (new recompute_service())->recompute_course($course->id);
         }
@@ -80,8 +84,10 @@ final class provider_test extends provider_testcase {
         $expected = [\context_course::instance($this->course->id)->id, \context_course::instance($this->othercourse->id)->id];
         sort($expected);
         $this->assertEquals($expected, array_values(array_unique($contexts)));
-        $this->assertEquals([\context_course::instance($this->course->id)->id],
-            array_values(array_unique(provider::get_contexts_for_userid($this->u2->id)->get_contextids())));
+        $this->assertEquals(
+            [\context_course::instance($this->course->id)->id],
+            array_values(array_unique(provider::get_contexts_for_userid($this->u2->id)->get_contextids()))
+        );
     }
 
     public function test_get_users_in_context(): void {

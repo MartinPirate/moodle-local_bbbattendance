@@ -35,8 +35,11 @@ final class format {
         if ($minutes < 60) {
             return get_string('durationmin', 'local_bbbattendance', $minutes);
         }
-        return get_string('durationhmin', 'local_bbbattendance',
-            (object) ['h' => intdiv($minutes, 60), 'min' => sprintf('%02d', $minutes % 60)]);
+        return get_string(
+            'durationhmin',
+            'local_bbbattendance',
+            (object) ['h' => intdiv($minutes, 60), 'min' => sprintf('%02d', $minutes % 60)]
+        );
     }
 
     /**

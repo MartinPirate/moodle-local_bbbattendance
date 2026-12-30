@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-
 namespace local_bbbattendance;
 
 use local_bbbattendance\local\session_detector;
@@ -102,7 +101,7 @@ final class session_detector_test extends \basic_testcase {
     public function test_missing_leave_counts_until_meeting_end(): void {
         $sessions = $this->detector()->detect([
             self::ev(1, 'join', 0),
-            self::ev(2, 'join', 15),          // Never leaves (closed the browser).
+            self::ev(2, 'join', 15), // Never leaves (closed the browser).
             self::ev(1, 'leave', 60),
             self::ev(0, 'end', 75),
         ]);
@@ -137,7 +136,7 @@ final class session_detector_test extends \basic_testcase {
         $sessions = $this->detector()->detect([
             self::ev(1, 'join', 0),
             self::ev(1, 'leave', 60),
-            self::ev(1, 'join', 60 * 24 * 7),          // Next week.
+            self::ev(1, 'join', 60 * 24 * 7), // Next week.
             self::ev(1, 'leave', 60 * 24 * 7 + 30),
         ]);
         $this->assertCount(2, $sessions);
@@ -149,7 +148,7 @@ final class session_detector_test extends \basic_testcase {
         $sessions = $this->detector()->detect([
             self::ev(1, 'join', 0),
             self::ev(0, 'end', 30),
-            self::ev(1, 'join', 40),                   // Room reopened 10 minutes later: a new session.
+            self::ev(1, 'join', 40), // Room reopened 10 minutes later: a new session.
             self::ev(1, 'leave', 70),
         ]);
         $this->assertCount(2, $sessions);
@@ -162,7 +161,7 @@ final class session_detector_test extends \basic_testcase {
             self::ev(1, 'join', 0),
             self::ev(2, 'join', 0),
             self::ev(0, 'end', 60),
-            self::ev(2, 'leave', 70),                  // Late leave after the end: clipped, orphan.
+            self::ev(2, 'leave', 70), // Late leave after the end: clipped, orphan.
         ]);
         $this->assertCount(1, $sessions);
         $this->assertSame(3600, $sessions[0]['users'][2]['seconds']);

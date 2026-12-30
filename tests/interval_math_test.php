@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-
 namespace local_bbbattendance;
 
 use local_bbbattendance\local\interval_math;
@@ -73,8 +72,10 @@ final class interval_math_test extends \basic_testcase {
      * Clipping keeps only the part inside the session.
      */
     public function test_clip(): void {
-        $this->assertSame([[100, 150], [180, 200]],
-            interval_math::clip([[50, 150], [180, 400], [500, 600], [10, 20]], 100, 200));
+        $this->assertSame(
+            [[100, 150], [180, 200]],
+            interval_math::clip([[50, 150], [180, 400], [500, 600], [10, 20]], 100, 200)
+        );
         $this->assertSame([], interval_math::clip([[100, 100]], 0, 200), 'Zero-length intervals are dropped');
     }
 

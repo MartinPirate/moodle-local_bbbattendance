@@ -43,8 +43,12 @@ class completion_signal {
         $now = time();
         $newly = [];
         $transaction = $DB->start_delegated_transaction();
-        $existing = $DB->get_records(attendance_store::RESULTS, ['courseid' => $courseid], '',
-            'userid, id, completed, timecompleted');
+        $existing = $DB->get_records(
+            attendance_store::RESULTS,
+            ['courseid' => $courseid],
+            '',
+            'userid, id, completed, timecompleted'
+        );
         foreach ($peruser as $userid => $row) {
             $previous = $existing[$userid] ?? null;
             $wascompleted = $previous && (int) $previous->completed === 1;

@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-
 namespace local_bbbattendance;
 
 use local_bbbattendance\local\attendance_store;
@@ -45,8 +44,13 @@ class observer {
      * @param \mod_bigbluebuttonbn\event\meeting_left $event
      */
     public static function meeting_left(\mod_bigbluebuttonbn\event\meeting_left $event): void {
-        (new mark_store())->add(mark_store::TYPE_LEAVE, (int) $event->courseid, (int) $event->objectid,
-            (int) $event->userid, (int) $event->timecreated);
+        (new mark_store())->add(
+            mark_store::TYPE_LEAVE,
+            (int) $event->courseid,
+            (int) $event->objectid,
+            (int) $event->userid,
+            (int) $event->timecreated
+        );
         recompute_service::queue_course((int) $event->courseid);
     }
 
@@ -56,8 +60,13 @@ class observer {
      * @param \mod_bigbluebuttonbn\event\meeting_ended $event
      */
     public static function meeting_ended(\mod_bigbluebuttonbn\event\meeting_ended $event): void {
-        (new mark_store())->add(mark_store::TYPE_END, (int) $event->courseid, (int) $event->objectid, null,
-            (int) $event->timecreated);
+        (new mark_store())->add(
+            mark_store::TYPE_END,
+            (int) $event->courseid,
+            (int) $event->objectid,
+            null,
+            (int) $event->timecreated
+        );
         recompute_service::queue_course((int) $event->courseid);
     }
 

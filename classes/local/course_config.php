@@ -43,11 +43,17 @@ final class course_config {
      * @param int $linkedcmid course module (manual completion) to mark complete, 0 for none
      */
     public function __construct(
+        /** @var int Courseid. */
         public readonly int $courseid,
+        /** @var int percent of a session a student must attend to be "present" (1-100) */
         public readonly int $threshold,
+        /** @var int overall attendance percent that triggers the completion signal (1-100) */
         public readonly int $completionthreshold,
+        /** @var string one of the METHOD_ constants */
         public readonly string $grademethod,
+        /** @var bool whether to keep a gradebook item in sync */
         public readonly bool $pushgrades,
+        /** @var int course module (manual completion) to mark complete, 0 for none */
         public readonly int $linkedcmid,
     ) {
     }
@@ -63,8 +69,14 @@ final class course_config {
         $row = $DB->get_record(self::TABLE, ['courseid' => $courseid]);
         $defaults = self::site_defaults();
         if (!$row) {
-            return new self($courseid, $defaults['threshold'], $defaults['completionthreshold'],
-                $defaults['grademethod'], $defaults['pushgrades'], 0);
+            return new self(
+                $courseid,
+                $defaults['threshold'],
+                $defaults['completionthreshold'],
+                $defaults['grademethod'],
+                $defaults['pushgrades'],
+                0
+            );
         }
         return new self(
             $courseid,

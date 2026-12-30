@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-
 /**
  * Navigation hooks for local_bbbattendance.
  *
@@ -35,8 +34,14 @@ function local_bbbattendance_extend_navigation_course(navigation_node $navigatio
         return;
     }
     $url = new moodle_url('/local/bbbattendance/report.php', ['courseid' => $course->id]);
-    $node = navigation_node::create(get_string('reportname', 'local_bbbattendance'), $url,
-        navigation_node::TYPE_SETTING, null, 'local_bbbattendance', new pix_icon('i/report', ''));
+    $node = navigation_node::create(
+        get_string('reportname', 'local_bbbattendance'),
+        $url,
+        navigation_node::TYPE_SETTING,
+        null,
+        'local_bbbattendance',
+        new pix_icon('i/report', '')
+    );
     $reports = $navigation->find('coursereports', navigation_node::TYPE_CONTAINER);
     ($reports ?: $navigation)->add_node($node);
 }

@@ -100,8 +100,16 @@ $names = [
     ['Kevin', 'Waweru'], ['Lucy', 'Atieno'], ['Moses', 'Kariuki'], ['Naomi', 'Wambui'], ['Oscar', 'Kibet'],
     ['Purity', 'Nyambura'], ['Quincy', 'Ouma'], ['Ruth', 'Jeptoo'], ['Samuel', 'Gitau'], ['Tabitha', 'Moraa'],
 ];
-$students = array_values(get_enrolled_users($context, 'local/bbbattendance:betracked', 0, 'u.id, u.firstname, u.lastname',
-    'u.id', 0, 0, true));
+$students = array_values(get_enrolled_users(
+    $context,
+    'local/bbbattendance:betracked',
+    0,
+    'u.id, u.firstname, u.lastname',
+    'u.id',
+    0,
+    0,
+    true
+));
 for ($i = count($students); $i < $studentcount; $i++) {
     $username = sprintf('bbbstudent%02d', $i + 1);
     $user = $DB->get_record('user', ['username' => $username, 'mnethostid' => $CFG->mnet_localhost_id]);

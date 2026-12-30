@@ -62,7 +62,9 @@ final class session_detector {
      * @param int $defaultduration seconds assumed when no leave was logged in a session
      */
     public function __construct(
+        /** @var int seconds of silence that split two sessions */
         private readonly int $gap,
+        /** @var int seconds assumed when no leave was logged in a session */
         private readonly int $defaultduration,
     ) {
         if ($gap <= 0 || $defaultduration <= 0) {

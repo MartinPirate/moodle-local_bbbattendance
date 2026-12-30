@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-
 /**
  * Test data generator for local_bbbattendance.
  *
@@ -69,7 +68,12 @@ class local_bbbattendance_generator extends component_generator_base {
      * @param int $time
      */
     public function create_end(stdClass $bbb, int $time): void {
-        (new \local_bbbattendance\local\mark_store())->add(\local_bbbattendance\local\mark_store::TYPE_END,
-            (int) $bbb->course, (int) $bbb->id, null, $time);
+        (new \local_bbbattendance\local\mark_store())->add(
+            \local_bbbattendance\local\mark_store::TYPE_END,
+            (int) $bbb->course,
+            (int) $bbb->id,
+            null,
+            $time
+        );
     }
 }
