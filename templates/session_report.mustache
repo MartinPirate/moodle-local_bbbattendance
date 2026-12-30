@@ -1,0 +1,104 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_bbbattendance/session_report
+
+    One live session in detail.
+
+    Example context (json):
+    {
+        "activity": "Weekly lecture", "start": "12/01/27, 09:00", "end": "10:30", "duration": "1 h 30 min",
+        "endsource": "Ended by moderator", "endestimated": false, "threshold": 70, "cards": [], "chart": "",
+        "students": [{"fullname": "Amina Otieno", "initials": "AO", "joined": true, "joins": 2, "multijoin": true,
+            "firstjoin": "09:02", "lastleave": "10:30", "minutes": "1 h 21 min", "percent": "90 %", "percentwidth": 90,
+            "tone": "success", "present": true}],
+        "hasstudents": true, "backurl": "#", "exporturl": "#"
+    }
+}}
+<div class="local-bbbatt">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <div>
+            <a href="{{backurl}}" class="small"><i class="fa fa-arrow-left me-1" aria-hidden="true"></i>{{#str}}backtoreport, local_bbbattendance{{/str}}</a>
+            <div class="text-muted mt-1">
+                <i class="fa fa-calendar me-1" aria-hidden="true"></i>{{start}} – {{end}} · {{duration}}
+                <span class="badge {{#endestimated}}text-bg-warning{{/endestimated}}{{^endestimated}}text-bg-light border{{/endestimated}} ms-1">{{endsource}}</span>
+            </div>
+        </div>
+        <a class="btn btn-outline-secondary" href="{{exporturl}}"><i class="fa fa-download me-1" aria-hidden="true"></i>{{#str}}exportcsv, local_bbbattendance{{/str}}</a>
+    </div>
+
+    {{> local_bbbattendance/summary_cards }}
+
+    <div class="row g-4">
+        <div class="col-12 col-xxl-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h3 class="h5">{{#str}}chart_distribution, local_bbbattendance{{/str}}</h3>
+                    <div class="local-bbbatt-chart">{{{chart}}}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xxl-8">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h3 class="h5">{{#str}}students_heading, local_bbbattendance{{/str}}</h3>
+                    {{#hasstudents}}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0 local-bbbatt-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">{{#str}}student, local_bbbattendance{{/str}}</th>
+                                    <th scope="col" class="text-center">{{#str}}col_joins, local_bbbattendance{{/str}}</th>
+                                    <th scope="col">{{#str}}col_firstjoin, local_bbbattendance{{/str}}</th>
+                                    <th scope="col">{{#str}}col_lastleave, local_bbbattendance{{/str}}</th>
+                                    <th scope="col" class="text-end">{{#str}}col_time, local_bbbattendance{{/str}}</th>
+                                    <th scope="col" class="w-25">{{#str}}col_share, local_bbbattendance{{/str}}</th>
+                                    <th scope="col"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#students}}
+                                <tr class="{{^joined}}local-bbbatt-absent{{/joined}}">
+                                    <td><div class="d-flex align-items-center gap-2"><span class="local-bbbatt-avatar" aria-hidden="true">{{initials}}</span>{{fullname}}</div></td>
+                                    <td class="text-center">{{joins}}{{#multijoin}} <i class="fa fa-rotate text-muted small" title="{{#str}}rejoined, local_bbbattendance{{/str}}" aria-hidden="true"></i>{{/multijoin}}</td>
+                                    <td>{{firstjoin}}</td>
+                                    <td>{{#lastleave}}{{lastleave}}{{/lastleave}}{{^lastleave}}{{#joined}}<span class="text-muted fst-italic" title="{{#str}}noleave_help, local_bbbattendance{{/str}}">{{#str}}noleave, local_bbbattendance{{/str}}</span>{{/joined}}{{^joined}}-{{/joined}}{{/lastleave}}</td>
+                                    <td class="text-end text-nowrap">{{minutes}}</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="progress flex-grow-1 local-bbbatt-progress" role="progressbar" aria-valuenow="{{percentwidth}}" aria-valuemin="0" aria-valuemax="100">
+                                                <div class="progress-bar bg-{{tone}}" style="width: {{percentwidth}}%"></div>
+                                            </div>
+                                            <span class="small fw-semibold text-nowrap local-bbbatt-pct">{{percent}}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {{#present}}<span class="badge text-bg-success">{{#str}}status_present, local_bbbattendance{{/str}}</span>{{/present}}
+                                        {{^present}}{{#joined}}<span class="badge text-bg-warning">{{#str}}partial, local_bbbattendance{{/str}}</span>{{/joined}}{{^joined}}<span class="badge text-bg-danger">{{#str}}absent, local_bbbattendance{{/str}}</span>{{/joined}}{{/present}}
+                                    </td>
+                                </tr>
+                                {{/students}}
+                            </tbody>
+                        </table>
+                    </div>
+                    {{/hasstudents}}
+                    {{^hasstudents}}<div class="alert alert-info mb-0">{{#str}}nostudents, local_bbbattendance{{/str}}</div>{{/hasstudents}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

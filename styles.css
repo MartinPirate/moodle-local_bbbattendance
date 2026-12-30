@@ -1,0 +1,80 @@
+.local-bbbatt .local-bbbatt-card-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 2.75rem;
+    font-size: 1.15rem;
+    background: rgba(15, 108, 191, 0.1);
+    color: #0f6cbf;
+}
+.local-bbbatt .local-bbbatt-card-icon.tone-success {
+    background: rgba(53, 122, 50, 0.12);
+    color: #357a32;
+}
+.local-bbbatt .local-bbbatt-card-icon.tone-warning {
+    background: rgba(240, 173, 78, 0.18);
+    color: #a66a00;
+}
+.local-bbbatt .local-bbbatt-card-icon.tone-danger {
+    background: rgba(202, 49, 32, 0.12);
+    color: #ca3120;
+}
+.local-bbbatt .local-bbbatt-card-label {
+    letter-spacing: 0.04em;
+    font-size: 0.72rem;
+}
+.local-bbbatt .local-bbbatt-card-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.local-bbbatt .local-bbbatt-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 2rem;
+    border-radius: 50%;
+    background: #e7f0fa;
+    color: #0f6cbf;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+.local-bbbatt .local-bbbatt-progress {
+    height: 0.5rem;
+    min-width: 4rem;
+}
+.local-bbbatt .local-bbbatt-progress.thin {
+    height: 0.3rem;
+}
+.local-bbbatt .local-bbbatt-pct {
+    min-width: 3.5rem;
+    text-align: right;
+}
+.local-bbbatt .local-bbbatt-absent td {
+    color: #6a737b;
+}
+.local-bbbatt .local-bbbatt-tabs .nav-link {
+    border-radius: 2rem;
+}
+.local-bbbatt .local-bbbatt-chart {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+.local-bbbatt .local-bbbatt-chart canvas {
+    max-width: 100%;
+}
+.local-bbbatt .card-body,
+.local-bbbatt .row > [class*="col-"] {
+    min-width: 0;
+}
+.local-bbbatt .min-width-0 {
+    min-width: 0;
+}
+.local-bbbatt .local-bbbatt-chart .chart-image {
+    width: 100%;
+    max-width: 100%;
+    height: 360px;
+}
